@@ -1,0 +1,34 @@
+{% extends 'base_template.html' %}
+{% block title %}Sign Up - TaskFlow{% endblock %}
+{% block content %}
+  <section class="card" style="max-width: 400px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 32px;">
+      <h1 style="margin: 0; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Join TaskFlow</h1>
+      <p class="muted">Create your account and start managing tasks</p>
+    </div>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="field">
+        {{ form.username.label }}
+        {{ form.username(size=32, placeholder="Choose a username") }}
+        {% for e in form.username.errors %}<div class="error">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="field">
+        {{ form.email.label }}
+        {{ form.email(size=32, placeholder="Enter your email address") }}
+        {% for e in form.email.errors %}<div class="error">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="field">
+        {{ form.password.label }}
+        {{ form.password(size=32, placeholder="Create a secure password") }}
+        {% for e in form.password.errors %}<div class="error">{{ e }}</div>{% endfor %}
+      </div>
+      <div>
+        {{ form.submit(class_="btn", style="width: 100%; font-size: 16px; padding: 16px;") }}
+      </div>
+    </form>
+    <div style="text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(233, 69, 96, 0.2);">
+      <p class="muted">Already have an account? <a href="{{ url_for('login') }}" style="color: var(--accent-2); text-decoration: none; font-weight: 600;">Sign in here</a></p>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base_template.html' %}
+{% block title %}Dashboard - TaskFlow{% endblock %}
+{% block content %}
+  <section class="card">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+      <h1 style="margin: 0;">📊 Task Dashboard</h1>
+      <span style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; font-weight: 600;">{{ tasks|length }} tasks</span>
+    </div>
+    <ul class="list">
+      {% for task in tasks %}
+        <li style="display: flex; align-items: center; gap: 12px; padding: 16px; background: rgba(22, 33, 62, 0.4); border-radius: 12px; border: 1px solid rgba(233, 69, 96, 0.1); transition: all 0.3s ease;">
+          <div style="flex: 1;">
+            <a href="{{ url_for('task_detail', slug=task.slug) }}" style="font-weight: 600; font-size: 16px;">{{ task.title }}</a>
+            <div style="display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; align-items: center;">
+              <span style="background: {% if task.status == 'completed' %}var(--success){% elif task.status == 'in_progress' %}var(--warning){% else %}var(--muted){% endif %}; color: white; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 500;">{{ task.status.replace('_', ' ').title() }}</span>
+              <span style="background: {% if task.priority == 'high' %}var(--error){% elif task.priority == 'medium' %}var(--warning){% else %}var(--success){% endif %}; color: white; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 500;">{{ task.priority.title() }}</span>
+              <span class="muted">by {{ task.author.username }}</span>
+              <span class="muted">{{ task.created_at.strftime('%Y-%m-%d') }}</span>
+            </div>
+          </div>
+          {% if current_user.is_authenticated and current_user.id == task.user_id %}
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="{{ url_for('edit_task', slug=task.slug) }}" class="btn secondary" style="padding: 6px 12px; font-size: 12px; text-decoration: none;">
+              ✏️
+            </a>
+            {% if task.status != 'completed' %}
+            <form method="post" action="{{ url_for('complete_task', slug=task.slug) }}" style="display: inline;">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+              <button type="submit" class="btn" style="padding: 6px 12px; font-size: 12px; background: linear-gradient(135deg, var(--success), #27ae60);">
+                ✅
+              </button>
+            </form>
+            {% endif %}
+            <form method="post" action="{{ url_for('delete_task', slug=task.slug) }}" style="display: inline;" 
+                  onsubmit="return confirm('Delete this task?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+              <button type="submit" class="btn" style="padding: 6px 12px; font-size: 12px; background: linear-gradient(135deg, var(--error), #c0392b);">
+                🗑️
+              </button>
+            </form>
+          </div>
+          {% endif %}
+        </li>
+      {% else %}
+        <li style="text-align: center; padding: 40px; background: rgba(22, 33, 62, 0.4); border-radius: 12px; border: 2px dashed rgba(233, 69, 96, 0.3);">
+          <div style="font-size: 48px; margin-bottom: 16px;">📝</div>
+          <div class="muted" style="font-size: 18px;">No tasks yet. Create your first task!</div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

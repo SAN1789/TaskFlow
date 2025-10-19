@@ -1,0 +1,40 @@
+{% extends 'base_template.html' %}
+{% block title %}New Task - TaskFlow{% endblock %}
+{% block content %}
+  <section class="card" style="max-width: 600px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 32px;">
+      <div style="font-size: 48px; margin-bottom: 16px;">✨</div>
+      <h1 style="margin: 0; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Create New Task</h1>
+      <p class="muted">Fill in the details to create your task</p>
+    </div>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="field">
+        {{ form.title.label }}
+        {{ form.title(size=40, placeholder="Enter task title") }}
+        {% for e in form.title.errors %}<div class="error">{{ e }}</div>{% endfor %}
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="field">
+          {{ form.status.label }}
+          {{ form.status() }}
+          {% for e in form.status.errors %}<div class="error">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="field">
+          {{ form.priority.label }}
+          {{ form.priority() }}
+          {% for e in form.priority.errors %}<div class="error">{{ e }}</div>{% endfor %}
+        </div>
+      </div>
+      <div class="field">
+        {{ form.description.label }}
+        {{ form.description(rows=8, cols=60, placeholder="Describe your task in detail...") }}
+        {% for e in form.description.errors %}<div class="error">{{ e }}</div>{% endfor %}
+      </div>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <a href="{{ url_for('index') }}" class="btn secondary" style="flex: 1; text-align: center; text-decoration: none;">Cancel</a>
+        {{ form.submit(class_="btn", style="flex: 1; font-size: 16px; padding: 16px;") }}
+      </div>
+    </form>
+  </section>
+{% endblock %}
