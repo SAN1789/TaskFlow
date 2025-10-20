@@ -47,7 +47,15 @@ psql -U postgres -d postgres -f scripts/create_db.sql
 
 ### Run
 ```
-rye run dev
+- cd .\"Nombre de la carpeta existente"
+- rye run dev
+```
+### Resumido de como arrancar el proyecto por primera vez
+```
+- git clone https://github.com/Jre321/Things.git
+- cd .\"Nombre de la carpeta existente"
+- rye sync (Añadir Dependencias)
+- rye run dev (Arrancar el programa)
 ```
 
 ### Routes
